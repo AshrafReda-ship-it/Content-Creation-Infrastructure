@@ -25,6 +25,14 @@ bash workflows/03-full-short/run.sh project.json
 
 ابدأ من القالب الجاهز: `Scripts/templates/project.json`.
 
+## حارس الصوت الآلي
+
+لو الصوت اللي في المشروع اتعمل بوضع التجربة (TTS)، السكربت بيرفض يبني الفيديو، لأن الصوت الآلي مينفعش يتنشر. للتجربة الشكلية بس:
+
+```bash
+ALLOW_TEST_VOICE=1 bash workflows/03-full-short/run.sh project.json
+```
+
 ## موسيقى خلفية اختيارية
 
 ```bash

@@ -1,29 +1,37 @@
-# قالب ٢: من نص لصوت + ترجمة
+# قالب ٢: الصوت والكابشن
 
-**المدخل:** ملف نصي فيه السكريبت (جملة في كل سطر).
-**المخرج:** `out/voice.mp3` و `out/captions.srt`.
+**المسار الطبيعي:** تسجيل صوتي حقيقي → صوت نضيف + ترجمة متزامنة.
+**وضع التجربة:** ملف نص → صوت آلي + ترجمة (للتجربة فقط، مش للنشر).
 
-## التشغيل
-
-```bash
-bash workflows/02-voice-and-captions/run.sh script.txt
-```
-
-أو بصوت تاني:
+## المسار الطبيعي (اللي بيتنشر)
 
 ```bash
-VOICE=ar-EG-ShakirNeural bash workflows/02-voice-and-captions/run.sh script.txt
+bash workflows/02-voice-and-captions/run.sh recording.m4a
 ```
 
-## اللي بيحصل
+اللي بيحصل:
 
-1. `edge-tts` بيحوّل النص لصوت مصري طبيعي (مجاني).
-2. `faster-whisper` بيفرّغ الصوت نفسه ويطلع SRT متزامن مع الكلام الفعلي.
+1. `clean_voice.sh` بينضّف التسجيل من الضوضاء ويوحّد مستوى الصوت.
+2. `transcribe.py` بيسمع التسجيل ويطلع `out/captions.srt` متزامن مع الكلام الفعلي.
 
-السبب إننا بنفرّغ الصوت بدل ما نستخدم النص الأصلي: الصوت فيه وقفات ومدّ، والترجمة المتزامنة مع الصوت بتبان أحسن بكتير.
+## وضع التجربة (صوت آلي)
+
+```bash
+bash workflows/02-voice-and-captions/run.sh script.txt --test-voice
+```
+
+- الصوت هنا آلي (TTS)، ووظيفته إنك تشوف طول الفيديو وإيقاع الكابشن من غير تسجيل.
+- القالب بيسيب علامة `out/TEST_VOICE.txt`، وقالب الفيديو بيرفض يبني الشورت بعدها إلا لو قلت له صريح إنك بتجرّب.
+
+## اللي بيطلع
+
+| الملف | الوصف |
+| --- | --- |
+| `out/voice.wav` | الصوت بعد التنظيف (أو `out/voice.mp3` في وضع التجربة) |
+| `out/captions.srt` | الترجمة المتزامنة |
 
 ## قبل ما تكمل
 
 - افتح الـ SRT وراجع الأخطاء (أسماء، أرقام، كلمات عامية).
 - لو الترجمة متأخرة أو مقدّمة: `python Video_Automation/srt_shift.py out/captions.srt -0.3 out/captions2.srt`
-- لو هتسجّل بصوتك أنت بدل الـ TTS: سجّل، ونضّف بـ `bash Audio/clean_voice.sh raw.m4a out/clean.wav`، وبعدها شغّل `python Audio/transcribe.py out/clean.wav out/captions`.
+- لو النص طلع ضعيف: جرّب `WHISPER_MODEL=medium` قبل أي حاجة تانية.

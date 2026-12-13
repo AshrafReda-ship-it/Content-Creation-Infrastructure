@@ -1,26 +1,20 @@
-# مثال كامل — من نص لصوت وكابشن
+# مثال كامل — من تسجيل صوتي لصوت نضيف وكابشن
 
-## ١) ملف النص
+## ١) عندك تسجيل
 
-`script.txt`:
-
-```
-الكتاب الخارجي مش دايماً أفضل حاجة.
-الطفل محتاج يفهم الدرس الأول، وبعدها يحل.
-جرّب مع ابنك خمس دقايق فهم قبل أي كتاب.
-```
+سجّلت التعليق بموبايلك، وطلع ملف `recording.m4a`.
 
 ## ٢) الأمر
 
 ```bash
-bash workflows/02-voice-and-captions/run.sh script.txt
+bash workflows/02-voice-and-captions/run.sh recording.m4a
 ```
 
 ## ٣) اللي بيطلع
 
 ```
-out/voice.mp3       ← الصوت (بصوت ar-EG-SalmaNeural)
-out/captions.srt    ← الترجمة متزامنة مع الصوت
+out/voice.wav       ← الصوت بعد التنظيف وضبط المستوى
+out/captions.srt    ← الترجمة متزامنة مع الكلام
 out/captions.txt    ← النص اللي اتسمع فعلًا
 ```
 
@@ -42,17 +36,18 @@ out/captions.txt    ← النص اللي اتسمع فعلًا
 python Video_Automation/srt_shift.py out/captions.srt -0.4 out/captions_fixed.srt
 ```
 
-## ملاحظة مهمة
-
-لو النص طلع غلط، غيّر موديل التفريغ:
+## ٦) لو النص طلع ضعيف
 
 ```bash
-WHISPER_MODEL=medium bash workflows/02-voice-and-captions/run.sh script.txt
+WHISPER_MODEL=medium bash workflows/02-voice-and-captions/run.sh recording.m4a
 ```
 
-## ولو هتسجّل بصوتك أنت
+## وللتجربة بس: من غير ما تسجّل
+
+لو عايز تشوف طول الفيديو وإيقاع الكابشن قبل التسجيل:
 
 ```bash
-bash Audio/clean_voice.sh raw.m4a out/clean.wav
-python Audio/transcribe.py out/clean.wav out/captions
+bash workflows/02-voice-and-captions/run.sh script.txt --test-voice
 ```
+
+ده بيطلع صوت آلي. القالب بيحذّرك، وقالب الفيديو بيرفض يبني الشورت بعدها إلا لو قلت له صريح إنك بتجرّب. الصوت الآلي مينفعش يتنشر على القناة.

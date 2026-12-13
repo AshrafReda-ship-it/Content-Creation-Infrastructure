@@ -7,6 +7,13 @@
 - لا يوجد أي مفتاح سري أو كلمة مرور أو بيانات شخصية داخل هذا المستودع، ولا يجب أن يوجد أبدًا.
 - كل أداة مذكورة هنا تم فحصها: المشروع شغّال وبيتحدّث، ومش مهجور.
 
+## الصوت: صوت حقيقي مسجّل
+
+- كل فيديو بيتنشر على القناة بيتسجّل صوته **بره المستودع**، وبيدخل هنا كملف صوت.
+- الأدوات في مجلد `Audio` بتعمل حاجتين بس: تنضّف التسجيل، وتطلع منه الكابشن.
+- الصوت الآلي (TTS) موجود **للتجربة فقط**: تشوف طول الفيديو وإيقاع الكابشن قبل ما تسجّل. مينفعش يتنشر.
+- قالب الصوت بيرفض يشتغل على نص إلا بـ `--test-voice`، وقالب الفيديو بيرفض يبني شورت بصوت آلي.
+
 ## إزاي تستخدم المستودع ده
 
 1. تفتح المجلد اللي يناسب الشغلانة: `Scripts` أو `Audio` أو `Visuals` أو `Video_Automation`.
@@ -34,8 +41,8 @@
 | [FFmpeg](https://github.com/FFmpeg/FFmpeg) | أساس كل حاجة: قص، دمج، صوت، ترجمة، إخراج الفيديو | LGPL / GPL |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | تفريغ الصوت لنص عربي بسرعة ودقة | MIT |
 | [whisperX](https://github.com/m-bain/whisperX) | تفريغ + توقيت دقيق لكل كلمة + ملف SRT | BSD-2 |
-| [edge-tts](https://github.com/rany2/edge-tts) | تحويل النص لصوت عربي مصري طبيعي | GPL-3.0 |
-| [Piper](https://github.com/OHF-Voice/piper1-gpl) | نفس الفكرة بس بيشتغل على الجهاز بدون إنترنت | GPL-3.0 |
+| [edge-tts](https://github.com/rany2/edge-tts) | تحويل النص لصوت آلي — للتجربة فقط، مش للنشر | GPL-3.0 |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) | نفس الفكرة بدون إنترنت — للتجربة فقط | GPL-3.0 |
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | تنظيف الصوت من ضوضاء الميكروفون | MIT / Apache-2.0 |
 | [python-audio-separator](https://github.com/nomadkaraoke/python-audio-separator) | فصل الكلام عن الموسيقى والخلفية | MIT |
 | [rembg](https://github.com/danielgatis/rembg) | إزالة خلفية الصور | MIT |

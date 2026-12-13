@@ -1,0 +1,18 @@
+{
+  "title": "عنوان الحلقة",
+  "output": "out/short.mp4",
+  "audio": "out/voice.mp3",
+  "captions": "out/captions.srt",
+  "images": [
+    "images/01.jpg",
+    "images/02.jpg",
+    "images/03.jpg"
+  ],
+  "seconds_per_image": 4,
+  "font": "assets/fonts/Cairo-Bold.ttf",
+  "font_size": 54,
+  "subtitle_color": "white",
+  "subtitle_outline": "black",
+  "music": "",
+  "music_volume": 0.12
+}

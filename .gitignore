@@ -1,0 +1,30 @@
+# بيئة بايثون
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# مخرجات التشغيل
+out/
+projects/*/out/
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.srt
+*.ass
+
+# موديلات كبيرة
+Audio/models/
+models/
+
+# أسرار وبيانات محلية — ممنوع تترفع
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+
+# ملفات النظام
+.DS_Store
+Thumbs.db

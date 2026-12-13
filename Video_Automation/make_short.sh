@@ -41,7 +41,7 @@ echo "file '$(cd "$(dirname "${FILES[0]}")" && pwd)/$(basename "${FILES[0]}")'" 
 FONTS_DIR="$(cd "$(dirname "$FONT_FILE")" && pwd)"
 FONT_NAME="$(basename "${FONT_FILE%.*}")"
 
-FILTER="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=${SRT}:fontsdir=${FONTS_DIR}:force_style='FontName=${FONT_NAME},FontSize=17,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=80'"
+FILTER="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=${SRT}:fontsdir=${FONTS_DIR}:force_style='FontName=${FONT_NAME},FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=80'"
 
 if [ -n "$MUSIC" ] && [ -f "$MUSIC" ]; then
   ffmpeg -y \

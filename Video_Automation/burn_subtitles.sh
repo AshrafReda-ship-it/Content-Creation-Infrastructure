@@ -14,10 +14,10 @@ FONT_FILE="${FONT_FILE:-assets/fonts/Cairo-Bold.ttf}"
 
 mkdir -p "$(dirname "$OUT")"
 FONTS_DIR="$(cd "$(dirname "$FONT_FILE")" && pwd)"
-FONT_NAME="$(basename "${FONT_FILE%.*}")"
+FONT_NAME="$(python3 Video_Automation/fontname.py "$FONT_FILE" 2>/dev/null || basename "${FONT_FILE%.*}")"
 
 ffmpeg -y -i "$IN" \
-  -vf "subtitles=${SRT}:fontsdir=${FONTS_DIR}:force_style='FontName=${FONT_NAME},FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=80'" \
+  -vf "subtitles=${SRT}:fontsdir=${FONTS_DIR}:force_style='FontName=${FONT_NAME},FontSize=26,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=80'" \
   -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a copy "$OUT"
 
 echo "تم: $OUT"
